@@ -304,6 +304,8 @@ Looking pretty good! Let's write a test for the last point:
 ```
 
 DONE! We fully tested the `WireLib.setPos` function 🎉
+![image](https://user-images.githubusercontent.com/7936439/172938305-4905ac4d-12af-4ed6-803c-76b9d95e97dd.png)
+
 
 <details>
 <summary>View the full test file</summary>
