@@ -32,9 +32,9 @@ hook.Add( "GLuaTest_CreateExpect", "Add_GTE", function( subject, expect )
     end
 end )
 ```
----
-<br>
 
+<br>
+---
 ### `GLuaTest_RunTestFiles`
 This hook is called after the test files have been found, configured, and prepared. They will be run immediately after this hook.
 
@@ -63,9 +63,9 @@ hook.Add( "GLuaTest_RunTestFiles", "Add_Skipped", function( testFiles )
     end
 end )
 ```
----
-<br>
 
+<br>
+---
 ### `GLuaTest_MakeColors`
 This hook is called when the `colors` table is created for the result logger.
 
@@ -79,23 +79,68 @@ hook.Add( "GLuaTest_MakeColors", "Change_RedColor", function( colors )
     colors.red = Color( 225, 75, 75 )
 end )
 ```
----
-<br>
 
+<br>
+---
 ### `GLuaTest_MakeLogHelpers`
-This hook is called when an instance of `LogHelpers` is created. You can use this hook to stub, modify, or overwrite any of the methods in `LogHelpers`.
+This hook is called when an instance of `LogHelpers` is created.
+
+You can use this hook to stub, modify, or overwrite any of the methods in `LogHelpers`.
 
 You can see the available methods in the [LogHelpers file](https://github.com/CFC-Servers/GLuaTest/blob/main/lua/gluatest/runner/log_helpers.lua).
 
 #### Parameters
  - **`LogHelpers`**: A table of Log Helper methods
----
-<br>
 
+<br>
+---
 ### `GLuaTest_MakeResultLogger`
-This hook is called when a new instance of `ResultLogger` is created. You can use this hook to stub, modify, or overwrite any of the methods in `ResultLogger`.
+This hook is called when a new instance of `ResultLogger` is created.
+
+You can use this hook to stub, modify, or overwrite any of the methods in `ResultLogger`.
 
 You can see the available methods in the [ResultLogger file](https://github.com/CFC-Servers/GLuaTest/blob/main/lua/gluatest/runner/logger.lua).
 
 ### Parameters
  - **`ResultLogger`**: A table of Result Logger methods
+
+<br>
+---
+### `GLuaTest_LogTestResult`
+This hook runs when a test case finishes, and is about to be logged.
+
+You can use this hook to modify anything about the result before it's logged.
+
+#### Parameters
+ - **`result`**: A `Result` object (see below)
+
+The **`Result`** object
+|       Key       |       Type      | Description                                                                                        |
+|:---------------:|:---------------:|----------------------------------------------------------------------------------------------------|
+| **`success`**   | `boolean`/`nil` | A boolean indicating if the test case succeeded. If the test is empty, this field will be `nil`    |
+| **`testGroup`** |     `table`     | The `TestGroup` object for this test case                                                          |
+| **`case`**      |     `table`     | The `TestCase` object                                                                              |
+| **`errInfo`**   |  `table`/`nil`  | A table containing information about the failure. If `success` is `true`, this field will be `nil` |
+
+<br>
+---
+### `GLuaTest_CanRunTestCase`
+This hook runs when GLuaTest is about to run a test case. You can use this hook to modify the test case, or to prevent the test case from being run.
+
+#### Parameters
+ - **`testGroup`**: The `TestGroup` object
+ - **`case`**: The `TestCase` object
+
+#### Returns
+ - `false` to prevent the test case from running
+
+<br>
+---
+### `GLuaTest_CreateStub`
+This hook runs when a new `Stub` object is created. This hook can be used to add or change a `Stub`'s functionality.
+
+#### Parameters
+ - **`stubTbl`**: The `Stub` object
+ - **`meta`**: The metatable that will be applied to the `stubTbl`
+ - **`tbl`**: A reference to the table that is being modified with this Stub (can be `nil`)
+ - **`key`**: The key of the `tbl` that is being modified with this Stub (can be `nil`)
