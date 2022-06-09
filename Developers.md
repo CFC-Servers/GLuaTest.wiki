@@ -32,7 +32,7 @@ hook.Add( "GLuaTest_CreateExpect", "Add_GTE", function( subject, expect )
     end
 end )
 ```
-
+---
 <br>
 
 ### `GLuaTest_RunTestFiles`
@@ -63,7 +63,7 @@ hook.Add( "GLuaTest_RunTestFiles", "Add_Skipped", function( testFiles )
     end
 end )
 ```
-
+---
 <br>
 
 ### `GLuaTest_MakeColors`
@@ -79,7 +79,7 @@ hook.Add( "GLuaTest_MakeColors", "Change_RedColor", function( colors )
     colors.red = Color( 225, 75, 75 )
 end )
 ```
-
+---
 <br>
 
 ### `GLuaTest_MakeLogHelpers`
@@ -89,7 +89,7 @@ You can see the available methods in the [LogHelpers file](https://github.com/CF
 
 #### Parameters
  - **`LogHelpers`**: A table of Log Helper methods
-
+---
 <br>
 
 ### `GLuaTest_MakeResultLogger`
