@@ -109,7 +109,7 @@ You can use this hook to stub, modify, or overwrite any of the methods in `Resul
 
 You can see the available methods in the [ResultLogger file](https://github.com/CFC-Servers/GLuaTest/blob/main/lua/gluatest/runner/logger.lua).
 
-### Parameters
+#### Parameters
  - **`ResultLogger`**: A table of Result Logger methods
 
 <br>
