@@ -60,6 +60,7 @@ hook.Add( "GLuaTest_RunTestFiles", "Add_Skipped", function( testFiles )
         end
     end
 end )
+```
 
 ### `GLuaTest_MakeColors`
 This hook is called when the `colors` table is created for the result logger.
