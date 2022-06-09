@@ -1,6 +1,6 @@
 Personal Access Tokens are a simpler option for granting access to a private dependency.
 
-_(Prefer a more robust and flexible solution? Check out a different method using SSH Keypairs)_
+_(Prefer a more robust and flexible solution? Check out a [different method using SSH Keypairs](https://github.com/CFC-Servers/GLuaTest/wiki/Using-an-SSH-Keypair-to-grant-access-to-private-dependencies))_
 
 <br>
 
