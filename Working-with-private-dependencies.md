@@ -25,7 +25,6 @@ _(If you're already familiar with this process, you can go ahead and skip to [Ad
 #### **Windows**
 <details>
 <summary>PUTTYgen instructions</summary>
-<pre>
 
 On Windows, you'll use `PUTTYgen`. Hit the Windows key and type `puttygen`.
 
@@ -44,13 +43,11 @@ Now your public/private keys are generated. You want to save both the "Public" a
 
 Great! You're all set. Now you can continue to the [Adding Your Keypairs](#adding-your-keypairs). section.
 
-</pre>
 </details>
 
 #### **OSX/Linux**
 <details>
 <summary>ssh-keygen instructions</summary>
-<pre>
 
 Generating the keypairs is a lot easier on a ✨ uNiX syStEm ✨
 
@@ -69,7 +66,6 @@ The `.pub` is, of course, the Public key. The other one is the Private key.
 
 There you go! You can continue to the [Adding Your Keypairs](#adding-your-keypairs). section.
 
-</pre>
 </details>
 
 ---
