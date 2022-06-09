@@ -13,6 +13,8 @@ To grab private dependencies in our GitHub Action, we'll need to do a few things
 
 We'll take it step-by-step.
 
+**(Heads Up: As the name implies, the "Private Key" is Private! Don't share it with anyone)**
+
 ---
 
 ### Generating a new SSH Keypair
@@ -147,3 +149,5 @@ jobs:
 <br>
 
 DONE - your GLuaTest workflow should have read-only access to your dependency.
+
+You can (and should!) delete the generated keypair files (the public and private key) from your machine.
