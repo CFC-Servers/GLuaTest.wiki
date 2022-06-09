@@ -60,3 +60,17 @@ hook.Add( "GLuaTest_RunTestFiles", "Add_Skipped", function( testFiles )
         end
     end
 end )
+
+### `GLuaTest_MakeColors`
+This hook is called when the `colors` table is created for the result logger.
+
+#### Parameters
+ - **`colors`**: A table with color names as the keys, and `Color` objects as the value
+
+#### Example
+For this extension, we'll slightly tweak the default `red` color
+```lua
+hook.Add( "GLuaTest_MakeColors", "Change_RedColor", function( colors )
+    colors.red = Color( 225, 75, 75 )
+end )
+```
