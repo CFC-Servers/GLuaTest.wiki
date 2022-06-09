@@ -2,6 +2,7 @@ Sometimes, your project will depend on _other_ projects that are hosted in a pri
 
 GLuaTest can support this workflow, but it requires a bit of fiddling on GitHub.
 
+_(Interested in a simpler solution? Check out how to [use Personal Access Tokens instead](https://github.com/CFC-Servers/GLuaTest/wiki/Using-a-Personal-Access-Token-to-grant-access-to-private-dependencies))_
 
 ## Using GitHub Actions
 
