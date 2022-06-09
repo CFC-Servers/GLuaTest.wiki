@@ -33,6 +33,8 @@ hook.Add( "GLuaTest_CreateExpect", "Add_GTE", function( subject, expect )
 end )
 ```
 
+<br>
+
 ### `GLuaTest_RunTestFiles`
 This hook is called after the test files have been found, configured, and prepared. They will be run immediately after this hook.
 
@@ -62,6 +64,8 @@ hook.Add( "GLuaTest_RunTestFiles", "Add_Skipped", function( testFiles )
 end )
 ```
 
+<br>
+
 ### `GLuaTest_MakeColors`
 This hook is called when the `colors` table is created for the result logger.
 
@@ -75,3 +79,23 @@ hook.Add( "GLuaTest_MakeColors", "Change_RedColor", function( colors )
     colors.red = Color( 225, 75, 75 )
 end )
 ```
+
+<br>
+
+### `GLuaTest_MakeLogHelpers`
+This hook is called when an instance of `LogHelpers` is created. You can use this hook to stub, modify, or overwrite any of the methods in `LogHelpers`.
+
+You can see the available methods in the [LogHelpers file](https://github.com/CFC-Servers/GLuaTest/blob/main/lua/gluatest/runner/log_helpers.lua).
+
+#### Parameters
+ - **`LogHelpers`**: A table of Log Helper methods
+
+<br>
+
+### `GLuaTest_MakeResultLogger`
+This hook is called when a new instance of `ResultLogger` is created. You can use this hook to stub, modify, or overwrite any of the methods in `ResultLogger`.
+
+You can see the available methods in the [ResultLogger file](https://github.com/CFC-Servers/GLuaTest/blob/main/lua/gluatest/runner/logger.lua).
+
+### Parameters
+ - **`ResultLogger`**: A table of Result Logger methods
