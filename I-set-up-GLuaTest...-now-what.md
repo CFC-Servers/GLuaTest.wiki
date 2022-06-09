@@ -160,8 +160,215 @@ Badabing - that was easy:
 [GLuaTest] PASS [Should return the correct string times]
 ```
 
+---
 
-That's it for this example. Hopefully after following this demonstration, you have a better understanding of:
+## Case 2
+In the real world, not all functions will be simple input-output functions.
+
+Often times you'll have functions that have conditionals, perform actions on entities, add hooks, etc.
+
+A good example of this is [WireLib's `setPos`](https://github.com/wiremod/wire/blob/master/lua/wire/wireshared.lua#L966-L969) function:
+```lua
+function WireLib.setPos(ent, pos)
+	if isnan(pos.x) or isnan(pos.y) or isnan(pos.z) then return end
+	return ent:SetPos(WireLib.clampPos(pos))
+end
+```
+
+It's very simple in concept. It takes an Entity and a vector/table, makes sure the given vector/table has valid coordinates, and then sets the entity's position.
+
+So let's break that down. What do we expect this function to do?
+
+We expect it to:
+ - Do nothing if `pos.x` isn't a number
+ - Do nothing if `pos.y` isn't a number
+ - Do nothing if `pos.z` isn't a number
+ - Set the entity's position to the clamped position
+
+We'll trust that `WireLib.Clamp` does its job properly (we don't need to test that here, we can write tests for Clamp separately!), so we'll change that last point to "Set the entity's position to the given position".
+
+Let's get our test set up:
+```lua
+-- lua/tests/wire/setpos.lua
+
+return {
+    groupName = "WireLib.setPos",
+    cases = {
+    }
+}
+```
+
+Okay, one thing we need to talk about first; this function takes an Entity.
+
+What do we do about that?
+
+Well, GLuaTest doesn't really care what you do. You could create an actual entity to use for this function if you wanted to.
+
+But this function doesn't actually _care_ if the `ent` variable is actually an entity. It just expects a _thing_ that responds to `:SetPos()`. We can fake that with a table!
+
+Alright, so let's write the first test case:
+```lua
+return {
+    groupName = "WireLib.setPos",
+    cases = {
+        {
+            name = "Should do nothing if the x coordinate is nil",
+            func = function()
+                local invalid = 0 / 0
+
+                local ent = { SetPos = stub() }
+                local pos = { x = invalid, y = 1, z = 1 }
+
+                WireLib.setPos( ent, pos )
+                expect( ent.SetPos ).toNot.haveBeenCalled()
+            end
+        }
+    }
+}
+```
+
+Woah! Pump the breaks, that's a lot of new stuff. Let's unwrap this a bit.
+
+```lua
+local ent = { SetPos = stub() }
+```
+As we discussed, the `setPos` function wants _something_ with a `SetPos` function on it. It doesn't care if it's an Entity or a Table.
+To make our tests easier and simpler, we made a new table and gave it that `SetPos` function!
+
+The important part here is the `stub()`. You should read more about stubs [in the README](https://github.com/CFC-Servers/gluatest#the-stub-function), but basically it makes a fake function that tracks if it was called. This means that in our test, we can call `WireLib.setPos` and _expect_ that it didn't call `:SetPos` on the "entity" we gave it.
+
+I'll repeat the tests for the `y` and `z` checks:
+```lua
+return {
+    groupName = "WireLib.setPos",
+    cases = {
+        {
+            name = "Should do nothing if the x coordinate is nil",
+            func = function()
+                local invalid = 0 / 0
+
+                local ent = { SetPos = stub() }
+                local pos = { x = invalid, y = 1, z = 1 }
+
+                WireLib.setPos( ent, pos )
+                expect( ent.SetPos ).toNot.haveBeenCalled()
+            end
+        },
+        {
+            name = "Should do nothing if the y coordinate is nil",
+            func = function()
+                local invalid = 0 / 0
+
+                local ent = { SetPos = stub() }
+                local pos = { x = 1, y = invalid, z = 1 }
+
+                WireLib.setPos( ent, pos )
+                expect( ent.SetPos ).toNot.haveBeenCalled()
+            end
+        },
+        {
+            name = "Should do nothing if the z coordinate is nil",
+            func = function()
+                local invalid = 0 / 0
+
+                local ent = { SetPos = stub() }
+                local pos = { x = 1, y = 1, z = invalid }
+
+                WireLib.setPos( ent, pos )
+                expect( ent.SetPos ).toNot.haveBeenCalled()
+            end
+        }
+    }
+}
+```
+
+Nice. So let's look at our list again:
+ - [x] Do nothing if `pos.x` isn't a number
+ - [x] Do nothing if `pos.y` isn't a number
+ - [x] Do nothing if `pos.z` isn't a number
+ - [ ] Set the entity's position to the given position
+
+Looking pretty good! Let's write a test for the last point:
+```lua
+{
+    name = "Should set the entity's position to the given position",
+    func = function()
+        local ent = { SetPos = stub() }
+        local pos = { x = 1, y = 1, z = 1 }
+
+        WireLib.setPos( ent, pos )
+
+        expect( ent.SetPos ).to.haveBeenCalled()
+    end
+}
+```
+
+DONE! We fully tested the `WireLib.setPos` function 🎉
+
+<details>
+<summary>View the full test file</summary>
+<br>
+
+```lua
+return {
+    groupName = "WireLib.setPos",
+    cases = {
+        {
+            name = "Should do nothing if the x coordinate is nil",
+            func = function()
+                local invalid = 0 / 0
+
+                local ent = { SetPos = stub() }
+                local pos = { x = invalid, y = 1, z = 1 }
+
+                WireLib.setPos( ent, pos )
+                expect( ent.SetPos ).toNot.haveBeenCalled()
+            end
+        },
+        {
+            name = "Should do nothing if the y coordinate is nil",
+            func = function()
+                local invalid = 0 / 0
+
+                local ent = { SetPos = stub() }
+                local pos = { x = 1, y = invalid, z = 1 }
+
+                WireLib.setPos( ent, pos )
+                expect( ent.SetPos ).toNot.haveBeenCalled()
+            end
+        },
+        {
+            name = "Should do nothing if the z coordinate is nil",
+            func = function()
+                local invalid = 0 / 0
+
+                local ent = { SetPos = stub() }
+                local pos = { x = 1, y = 1, z = invalid }
+
+                WireLib.setPos( ent, pos )
+                expect( ent.SetPos ).toNot.haveBeenCalled()
+            end
+        },
+        {
+            name = "Should set the entity's position to the given position",
+            func = function()
+                local ent = { SetPos = stub() }
+                local pos = { x = 1, y = 1, z = 1 }
+
+                WireLib.setPos( ent, pos )
+
+                expect( ent.SetPos ).to.haveBeenCalled()
+            end
+        }
+    }
+}
+```
+
+</details>
+
+---
+
+That's all I have for you! Hopefully after following these demonstration, you have a better understanding of:
  - How to find code to test
  - The benefits of testing simple functions
  - How to set up the test
