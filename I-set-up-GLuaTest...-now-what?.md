@@ -63,7 +63,7 @@ function nicenumber.nicetime( n )
 end
 ```
 
-This function takes a number of seconds, and produces a more legible time string. For example, if we passed in `5`, it would return `5s`.
+This function takes a number of seconds and produces a more legible time string. For example, if we passed in `5`, it would return `5s`.
 
 We want to test this function so that, no matter what we change in the addon, we can be 100% sure that this function is always returning the right output. So if you ever see a time string that's wrong, you can safely rule out the `nicetime` function - saving you valuable debugging time!
 
