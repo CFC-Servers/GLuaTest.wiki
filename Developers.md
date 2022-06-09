@@ -35,6 +35,7 @@ end )
 
 <br>
 ---
+
 ### `GLuaTest_RunTestFiles`
 This hook is called after the test files have been found, configured, and prepared. They will be run immediately after this hook.
 
@@ -66,6 +67,7 @@ end )
 
 <br>
 ---
+
 ### `GLuaTest_MakeColors`
 This hook is called when the `colors` table is created for the result logger.
 
@@ -82,6 +84,7 @@ end )
 
 <br>
 ---
+
 ### `GLuaTest_MakeLogHelpers`
 This hook is called when an instance of `LogHelpers` is created.
 
@@ -94,6 +97,7 @@ You can see the available methods in the [LogHelpers file](https://github.com/CF
 
 <br>
 ---
+
 ### `GLuaTest_MakeResultLogger`
 This hook is called when a new instance of `ResultLogger` is created.
 
@@ -106,6 +110,7 @@ You can see the available methods in the [ResultLogger file](https://github.com/
 
 <br>
 ---
+
 ### `GLuaTest_LogTestResult`
 This hook runs when a test case finishes, and is about to be logged.
 
@@ -124,6 +129,7 @@ The **`Result`** object
 
 <br>
 ---
+
 ### `GLuaTest_CanRunTestCase`
 This hook runs when GLuaTest is about to run a test case. You can use this hook to modify the test case, or to prevent the test case from being run.
 
@@ -136,6 +142,7 @@ This hook runs when GLuaTest is about to run a test case. You can use this hook 
 
 <br>
 ---
+
 ### `GLuaTest_CreateStub`
 This hook runs when a new `Stub` object is created. This hook can be used to add or change a `Stub`'s functionality.
 
