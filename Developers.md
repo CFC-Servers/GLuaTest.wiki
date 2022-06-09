@@ -34,6 +34,7 @@ end )
 ```
 
 <br>
+
 ---
 
 ### `GLuaTest_RunTestFiles`
@@ -66,6 +67,7 @@ end )
 ```
 
 <br>
+
 ---
 
 ### `GLuaTest_MakeColors`
@@ -83,6 +85,7 @@ end )
 ```
 
 <br>
+
 ---
 
 ### `GLuaTest_MakeLogHelpers`
@@ -96,6 +99,7 @@ You can see the available methods in the [LogHelpers file](https://github.com/CF
  - **`LogHelpers`**: A table of Log Helper methods
 
 <br>
+
 ---
 
 ### `GLuaTest_MakeResultLogger`
@@ -109,6 +113,7 @@ You can see the available methods in the [ResultLogger file](https://github.com/
  - **`ResultLogger`**: A table of Result Logger methods
 
 <br>
+
 ---
 
 ### `GLuaTest_LogTestResult`
@@ -128,6 +133,7 @@ The **`Result`** object
 | **`errInfo`**   |  `table`/`nil`  | A table containing information about the failure. If `success` is `true`, this field will be `nil` |
 
 <br>
+
 ---
 
 ### `GLuaTest_CanRunTestCase`
@@ -141,6 +147,7 @@ This hook runs when GLuaTest is about to run a test case. You can use this hook 
  - `false` to prevent the test case from running
 
 <br>
+
 ---
 
 ### `GLuaTest_CreateStub`
