@@ -169,6 +169,7 @@ This hook runs after all test cases in all test groups are complete. In the Dock
 #### Parameters
  - **`testGroups`**: All `TestGroup` objects that were processed in this test run
  - **`allResults`**: All `TestResult` objects that were produced in this test run
+ - **`duration`** : The total time in seconds that the test run took to complete
 
 A **`TestResult`** looks like this:
 | Key             | Type     | Description                                                                                                          |
