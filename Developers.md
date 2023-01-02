@@ -158,3 +158,30 @@ This hook runs when a new `Stub` object is created. This hook can be used to add
  - **`meta`**: The metatable that will be applied to the `stubTbl`
  - **`tbl`**: A reference to the table that is being modified with this Stub (can be `nil`)
  - **`key`**: The key of the `tbl` that is being modified with this Stub (can be `nil`)
+
+<br>
+
+---
+
+### `GLuaTest_Finished`
+This hook runs after all test cases in all test groups are complete. In the Docker environment, the instance will exit 3 seconds after this hook fires.
+
+#### Parameters
+ - **`testGroups`**: All `TestGroup` objects that were processed in this test run
+ - **`allResults`**: All `TestResult` objects that were produced in this test run
+
+A **`TestResult`** looks like this:
+| Key             | Type     | Description                                                                                                          |
+|-----------------|----------|----------------------------------------------------------------------------------------------------------------------|
+| **`success`**   | `bool?`  | Indicates if the test succeeded. `nil` if the test case did not fail or call an expectation                          |
+| **`testGroup`** | `table`  | The `testGroup` that this result was run from                                                                        |
+| **`case`**      | `table`  | The original `TestCase` defined in the test file                                                                     |
+| **`errInfo`**   | `table?` | The `ErrorInfo` object produced from a failed test case. `nil` if the test case did not fail or call an expectation  |
+
+An **`ErrorInfo`** looks like this:
+| Key              | Type     | Description                                                                   |
+|------------------|----------|-------------------------------------------------------------------------------|
+| **`reason`**     | `string` | The cleaned _(i.e. no file name/line number)_ error reason                    |
+| **`sourceFile`** | `string`  | The path to the source file of the error                                     |
+| **`lineNumber`** | `string`  | The line number of the error                                                 |
+| **`locals`**     | `table` | An aggregate of all locals _(from `debug.getlocal`)_ at the time of the error  |
